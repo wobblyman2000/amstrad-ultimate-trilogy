@@ -1,0 +1,9 @@
+build/
+*/build/
+releases/
+scores.json
+*/scores.json
+*_mister
+*.o
+*.tmp
+.DS_Store

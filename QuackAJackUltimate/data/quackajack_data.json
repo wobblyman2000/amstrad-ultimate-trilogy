@@ -1,0 +1,636 @@
+{
+  "title": "Quack-A-Jack!",
+  "year": 1984,
+  "author": "Paul Shirley",
+  "publisher": "AMSOFT",
+  "grid_cols": 20,
+  "grid_rows": 11,
+  "levels": [
+    {
+      "id": 1,
+      "enemy_name": "Vampire Rabbits",
+      "message": "The Vampire Rabbits LAIR",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 3,
+      "col8_ink": 14,
+      "col10_ink": 26,
+      "col12_ink": 6,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        0,
+        0
+      ],
+      "col8_rgb": [
+        128,
+        128,
+        255
+      ],
+      "col10_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "enemy_name": "Filthy Ghosts",
+      "message": "Those GHOSTs Look Filthy.",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 9,
+      "col8_ink": 26,
+      "col10_ink": 19,
+      "col12_ink": 6,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        0,
+        128,
+        0
+      ],
+      "col8_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col10_rgb": [
+        0,
+        255,
+        128
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "enemy_name": "Kevin the Prawn",
+      "message": "Kevin the prawn on a drinking spree!",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 13,
+      "col8_ink": 16,
+      "col10_ink": 6,
+      "col12_ink": 0,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        128,
+        128
+      ],
+      "col8_rgb": [
+        255,
+        128,
+        128
+      ],
+      "col10_rgb": [
+        255,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "enemy_name": "Space-Hoppers",
+      "message": "Who Bought the Space-hopper ?",
+      "special": "normal",
+      "paper_ink": 9,
+      "tile_ink": 1,
+      "col8_ink": 8,
+      "col10_ink": 1,
+      "col12_ink": 21,
+      "paper_rgb": [
+        0,
+        128,
+        0
+      ],
+      "tile_rgb": [
+        0,
+        0,
+        128
+      ],
+      "col8_rgb": [
+        255,
+        0,
+        255
+      ],
+      "col10_rgb": [
+        0,
+        0,
+        128
+      ],
+      "col12_rgb": [
+        128,
+        255,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "enemy_name": "Sue's Nose",
+      "message": "Watch Out for SUE's Nose",
+      "special": "normal",
+      "paper_ink": 9,
+      "tile_ink": 19,
+      "col8_ink": 16,
+      "col10_ink": 13,
+      "col12_ink": 0,
+      "paper_rgb": [
+        0,
+        128,
+        0
+      ],
+      "tile_rgb": [
+        0,
+        255,
+        128
+      ],
+      "col8_rgb": [
+        255,
+        128,
+        128
+      ],
+      "col10_rgb": [
+        128,
+        128,
+        128
+      ],
+      "col12_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "enemy_name": "Raw Burgers",
+      "message": "Those Burgers look fresh or is it RAW ?",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 16,
+      "col8_ink": 24,
+      "col10_ink": 3,
+      "col12_ink": 12,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        255,
+        128,
+        128
+      ],
+      "col8_rgb": [
+        255,
+        255,
+        0
+      ],
+      "col10_rgb": [
+        128,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        128,
+        128,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "enemy_name": "Kangaroos",
+      "message": "Down Under VRALOS CASTLE",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 12,
+      "col8_ink": 24,
+      "col10_ink": 0,
+      "col12_ink": 13,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        128,
+        0
+      ],
+      "col8_rgb": [
+        255,
+        255,
+        0
+      ],
+      "col10_rgb": [
+        0,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        128,
+        128,
+        128
+      ]
+    },
+    {
+      "id": 8,
+      "enemy_name": "ORAC Computers",
+      "message": "Is that a lame duck or is it an ORACK",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 1,
+      "col8_ink": 20,
+      "col10_ink": 18,
+      "col12_ink": 0,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        0,
+        0,
+        128
+      ],
+      "col8_rgb": [
+        0,
+        255,
+        255
+      ],
+      "col10_rgb": [
+        0,
+        255,
+        0
+      ],
+      "col12_rgb": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 9,
+      "enemy_name": "Stomping Boots",
+      "message": "STOMP! STOMP! STOMP! I bet they smell too",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 4,
+      "col8_ink": 2,
+      "col10_ink": 3,
+      "col12_ink": 22,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        0,
+        128
+      ],
+      "col8_rgb": [
+        0,
+        0,
+        255
+      ],
+      "col10_rgb": [
+        128,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        128,
+        255,
+        128
+      ]
+    },
+    {
+      "id": 10,
+      "enemy_name": "16 Snails",
+      "message": "O.K. Jack can you out-run this lot ?",
+      "special": "swarm_slow",
+      "paper_ink": 0,
+      "tile_ink": 13,
+      "col8_ink": 7,
+      "col10_ink": 0,
+      "col12_ink": 19,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        128,
+        128
+      ],
+      "col8_rgb": [
+        255,
+        0,
+        128
+      ],
+      "col10_rgb": [
+        0,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        0,
+        255,
+        128
+      ]
+    },
+    {
+      "id": 11,
+      "enemy_name": "Potted Pansies",
+      "message": "What a Nice Bunch of PANSIES",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 3,
+      "col8_ink": 15,
+      "col10_ink": 11,
+      "col12_ink": 18,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        0,
+        0
+      ],
+      "col8_rgb": [
+        255,
+        128,
+        0
+      ],
+      "col10_rgb": [
+        0,
+        128,
+        255
+      ],
+      "col12_rgb": [
+        0,
+        255,
+        0
+      ]
+    },
+    {
+      "id": 12,
+      "enemy_name": "Wall's Ice Creams",
+      "message": "REMEMBER:- WALL's have ears",
+      "special": "lethal_gaps_intro",
+      "paper_ink": 0,
+      "tile_ink": 14,
+      "col8_ink": 15,
+      "col10_ink": 26,
+      "col12_ink": 6,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        128,
+        255
+      ],
+      "col8_rgb": [
+        255,
+        128,
+        0
+      ],
+      "col10_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 13,
+      "enemy_name": "Walking Eggs",
+      "message": "What are those eggs walking about for ?",
+      "special": "normal",
+      "paper_ink": 0,
+      "tile_ink": 3,
+      "col8_ink": 20,
+      "col10_ink": 16,
+      "col12_ink": 6,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        128,
+        0,
+        0
+      ],
+      "col8_rgb": [
+        0,
+        255,
+        255
+      ],
+      "col10_rgb": [
+        255,
+        128,
+        128
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 14,
+      "enemy_name": "Zippy the Spider",
+      "message": "Dont get SPLATTED By ZIPPY !",
+      "special": "normal",
+      "paper_ink": 1,
+      "tile_ink": 13,
+      "col8_ink": 0,
+      "col10_ink": 26,
+      "col12_ink": 6,
+      "paper_rgb": [
+        0,
+        0,
+        128
+      ],
+      "tile_rgb": [
+        128,
+        128,
+        128
+      ],
+      "col8_rgb": [
+        0,
+        0,
+        0
+      ],
+      "col10_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        0
+      ]
+    },
+    {
+      "id": 15,
+      "enemy_name": "Brother Black Jack",
+      "message": "Oh NO! Its your brother BLACK JACK",
+      "special": "normal",
+      "paper_ink": 1,
+      "tile_ink": 2,
+      "col8_ink": 26,
+      "col10_ink": 0,
+      "col12_ink": 15,
+      "paper_rgb": [
+        0,
+        0,
+        128
+      ],
+      "tile_rgb": [
+        0,
+        0,
+        255
+      ],
+      "col8_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col10_rgb": [
+        0,
+        0,
+        0
+      ],
+      "col12_rgb": [
+        255,
+        128,
+        0
+      ]
+    },
+    {
+      "id": 16,
+      "enemy_name": "Invisible Chasers",
+      "message": "Thats funny I cant see any chasers ?",
+      "special": "invisible",
+      "paper_ink": 0,
+      "tile_ink": 2,
+      "col8_ink": 0,
+      "col10_ink": 26,
+      "col12_ink": 8,
+      "paper_rgb": [
+        0,
+        0,
+        0
+      ],
+      "tile_rgb": [
+        0,
+        0,
+        255
+      ],
+      "col8_rgb": [
+        0,
+        0,
+        0
+      ],
+      "col10_rgb": [
+        255,
+        255,
+        255
+      ],
+      "col12_rgb": [
+        255,
+        0,
+        255
+      ]
+    }
+  ],
+  "high_scores": [
+    {
+      "score": 41360,
+      "name": "QED"
+    },
+    {
+      "score": 37780,
+      "name": "Paul"
+    },
+    {
+      "score": 37650,
+      "name": "Susie"
+    },
+    {
+      "score": 27230,
+      "name": "Crazy Dave"
+    },
+    {
+      "score": 13330,
+      "name": "Roger"
+    },
+    {
+      "score": 9020,
+      "name": "Hello AMSOFT"
+    },
+    {
+      "score": 6940,
+      "name": "Red Quack!"
+    },
+    {
+      "score": 3000,
+      "name": "Kevin the Prawn"
+    },
+    {
+      "score": 2000,
+      "name": "Xeifod"
+    },
+    {
+      "score": 1000,
+      "name": "Steve Cox"
+    }
+  ],
+  "credits": [
+    "Quack-A-Jack is based on the FRP game 'FANDONIA' :- thanks to Steve Cox",
+    "Programming .................. Paul Shirley",
+    "Food, drink and Modelling .... Susan Kite",
+    "Red Jack is played by ........ Andy Beard",
+    "Kevin the Prawn by ........... Kevin Blackburn",
+    "(c) Paul Shirley 1984 / AMSOFT"
+  ]
+}
