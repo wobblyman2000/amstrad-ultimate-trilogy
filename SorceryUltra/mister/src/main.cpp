@@ -1,6 +1,6 @@
 // Sorcery Ultra — MiSTer FPGA Native ARMv7 Cortex-A9 Edition (60 FPS Pre-Baked Room Cache)
 // 100% authentic 1985 Sorcery gameplay (40 rooms, 8 trapped apprentices, authentic flight gravity,
-// Fire/Space to open doors, spinning upward rescue star, animated Sanctuary apprentices, 15:22 timer)
+// Push into doors to open them, spinning upward rescue star, animated Sanctuary apprentices, 15:22 timer)
 // with all Sorcery Ultra upgrades: 41 pre-baked 32-bit rooms (9 zone backdrops), 4x-supersampled sprites,
 // bubbling cauldrons, in-game Play Guide (Select/F2), Cinematic Orchestral vs Original CPC title music
 // toggle (E/Y), 60s medieval gameplay music, and 1x-memcpy static BSS room cache for locked 60 FPS!
@@ -296,35 +296,7 @@ struct SorceryUltraMister {
         auto& rm = rooms[cur_room];
         float pcx = px + 12.0f, pcy = py + 12.0f;
 
-        // 1. Authentic Sorcery: press Fire/Space to open doors!
-        if (door_cd <= 0.0f) {
-            for (auto& d : rm["doors"]) {
-                float dx = d.value("x", 0.0f) + 12.0f, dy = d.value("y", 0.0f) + 12.0f;
-                if (std::hypot(pcx - dx, pcy - dy) < 22.0f) {
-                    int lock = d.value("lock_type", 0);
-                    if (lock > 0 && !d.value("unlocked", false)) {
-                        if (carried_id == 0x2A) {
-                            d["unlocked"] = true; carried_id = 0; carried_name.clear();
-                            g_audio.play("unlock"); set_msg("Unlocked door with Door Key!");
-                        } else {
-                            g_audio.play("door_locked"); door_cd = 0.45f; set_msg("Door is Locked! Needs Door Key");
-                            return;
-                        }
-                    }
-                    in_door = true; door_timer = 0.0f;
-                    door_target_room = d.value("target_room", 0);
-                    door_target_slot = d.value("target_door_slot", 0);
-                    door_slot = d.value("slot", 0);
-                    door_side = d.value("side", std::string("left"));
-                    door_sx = px; door_sy = py;
-                    door_ex = d.value("x", px); door_ey = d.value("y", py);
-                    g_audio.play("door_open");
-                    return;
-                }
-            }
-        }
-
-        // 2. Pickup / swap item
+        // 1. Pickup / swap item
         for (auto& it : rm["items"]) {
             if (it.value("taken", false)) continue;
             if (std::hypot(pcx - (it.value("x", 0.0f) + 12.0f), pcy - (it.value("y", 0.0f) + 12.0f)) < 22.0f) {
@@ -496,6 +468,48 @@ struct SorceryUltraMister {
         }
 
         auto& rm = rooms[cur_room];
+
+        // Authentic Amstrad CPC automatic door opening (&0F40..&0FBE & &1332):
+        // Pushing Left into a left door or Right into a right door opens it automatically (no Fire button needed).
+        if (door_cd <= 0.0f && (ax < -0.1f || ax > 0.1f)) {
+            for (auto& d : rm["doors"]) {
+                std::string side = d.value("side", std::string("left"));
+                bool pushing_in = (side == "left" && ax < -0.1f) || (side == "right" && ax > 0.1f);
+                if (!pushing_in) continue;
+                float dx = d.value("x", 0.0f), dy = d.value("y", 0.0f);
+                float probe_x = (side == "left") ? (px + 4.0f - 4.0f) : (px + 4.0f);
+                bool touching = rects_overlap(probe_x, py + 4.0f, 20.0f, 18.0f, dx, dy, 24.0f, 24.0f);
+                if (touching && std::fabs(pcy - (dy + 12.0f)) < 14.0f) {
+                    int lock = d.value("lock_type", 0);
+                    if (lock == 1 && carried_id != 0x3B) {
+                        g_audio.play("door_locked");
+                        set_msg("Locked! Requires Coat of Arms.");
+                        door_cd = 0.6f;
+                        break;
+                    } else if (lock == 2 && carried_id != 0x2B) {
+                        g_audio.play("door_locked");
+                        set_msg("Locked! Requires Fleur de Lys.");
+                        door_cd = 0.6f;
+                        break;
+                    }
+                    if (lock > 0) {
+                        d["lock_type"] = 0;
+                        g_audio.play("unlock");
+                        set_msg("Unlocked door!");
+                    }
+                    in_door = true; door_timer = 0.0f;
+                    door_target_room = d.value("target_room", 0);
+                    door_target_slot = d.value("target_door_slot", 0);
+                    door_slot = d.value("slot", 0);
+                    door_side = side;
+                    door_sx = px; door_sy = py;
+                    door_ex = dx; door_ey = dy;
+                    g_audio.play("door_open");
+                    return;
+                }
+            }
+        }
+
         for (const auto& c : rm["cauldrons"]) {
             if (caul_cd <= 0.0f && std::hypot(pcx - (c.value("x", 0.0f) + 12), pcy - (c.value("y", 0.0f) + 12)) < 20.0f) {
                 caul_cd = 0.6f;
@@ -652,7 +666,7 @@ struct SorceryUltraMister {
             std::snprintf(hb, sizeof(hb), "RESCUED:%d/8 TIME:%02d:%02d %s", rescued, mins, secs, music_off ? "[SFX]" : "[MUS]");
             draw_text(384, 344, hb, pack_col(190, 235, 210), 1);
         }
-        draw_text(14, 376, "Stick: Fly | Fire: Doors/Items | SEL/F2: Guide | LB/M: Music On/Off | ESC: Title", pack_col(165, 180, 210), 1);
+        draw_text(14, 376, "Stick: Fly | Fire: Items/Cast | SEL/F2: Guide | LB/M: Music On/Off | ESC: Title", pack_col(165, 180, 210), 1);
 
         if (state == SState::GAME_OVER || state == SState::VICTORY) {
             fill_rect(0, 0, FB_W, 288, pack_col(0, 0, 0, 175));

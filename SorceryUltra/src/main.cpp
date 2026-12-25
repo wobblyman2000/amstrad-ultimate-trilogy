@@ -1,6 +1,6 @@
 // Sorcery Ultra — 32-Bit Collector's Edition (Standalone C++17 + Hardware-Accelerated SDL2)
 // 100% authentic 1985 Sorcery gameplay (40 rooms, 17 items, 8 trapped apprentices, 15:22 timer,
-// authentic flight gravity, solid doors opened with Fire/Space, locked barriers & trapdoors,
+// authentic flight gravity, solid doors opened by pushing into them, locked barriers & trapdoors,
 // animated water/waterfalls/torches, and original Amstrad CPC music & SFX).
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
@@ -343,7 +343,7 @@ public:
                 if (is_solid_tile(room_tile(c, r))) return true;
 
         const auto& rm = rooms[cur_room];
-        // Solid doors until opened with Fire/Space
+        // Solid doors until pushed open (&0F53 / &0F92)
         for (const auto& d : rm["doors"]) {
             if (rects_overlap(rx, ry, rw, rh, d.value("x", 0.0f), d.value("y", 0.0f), 24.0f, 24.0f))
                 return true;
@@ -472,7 +472,7 @@ public:
         carried_id = 0; carried_name.clear();
         energy = 99.0f; time_left = 922.0f; score = 0; rescued = 0;
         in_door = false; drowned = false; facing = 0;
-        set_msg("Hold UP to fly! Press SPACE/FIRE at doors to open them.", 4.0f);
+        set_msg("Hold UP to fly! Push into doors to open them.", 4.0f);
         enter_room(START_LOCS[si].room, START_LOCS[si].x, START_LOCS[si].y);
     }
 
@@ -498,42 +498,6 @@ public:
         if (in_door) return;
         auto& rm = rooms[cur_room];
         float pcx = px + 12.0f, pcy = py + 12.0f;
-
-        // 0. Check nearby door -> open with Fire/Space! (exact lock checks from &1BAF / &1BB7)
-        for (auto& d : rm["doors"]) {
-            float dx = d.value("x", 0.0f), dy = d.value("y", 0.0f);
-            if (std::hypot(pcx - (dx + 12.0f), pcy - (dy + 12.0f)) < 30.0f) {
-                int lock = d.value("lock_type", 0);
-                if (lock == 1 && carried_id != 0x3B) {
-                    audio.play("door_locked");
-                    set_msg("Locked! Requires Coat of Arms.");
-                    return;
-                } else if (lock == 2 && carried_id != 0x2B) {
-                    audio.play("door_locked");
-                    set_msg("Locked! Requires Fleur de Lys.");
-                    return;
-                }
-                if (lock > 0) {
-                    d["lock_type"] = 0;
-                    audio.play("unlock");
-                    spawn_burst((dx + 12) * SCALE, (dy + 12) * SCALE, 255, 225, 95, 18);
-                    set_msg("Unlocked door!");
-                }
-                in_door = true;
-                door_phase = 0;
-                door_timer = 0.0f;
-                door_target_room = d.value("target_room", 0);
-                door_target_slot = d.value("target_door_slot", 0);
-                door_slot = d.value("slot", 0);
-                door_side = d.value("side", std::string("left"));
-                door_closed_sid = (door_side == "left") ? 0x31 : 0x35;
-                facing = (door_side == "left") ? -1 : 1;
-                door_sx = px; door_sy = py;
-                door_ex = dx; door_ey = dy;
-                audio.play("door_open");
-                return;
-            }
-        }
 
         // 1. Check melee item-vs-enemy counter (consumes carried counter item)
         int ct = (carried_id == 0x2D) ? 1 : (carried_id == 0x41 ? 2 : (carried_id == 0x2C ? 3 : 0));
@@ -942,15 +906,48 @@ public:
 
         auto& rm = rooms[cur_room];
 
-        // Nearby door prompt (doors require Fire/Space to open!)
-        if (msg_timer <= 0.0f) {
-            for (const auto& d : rm["doors"]) {
-                if (std::hypot(pcx - (d.value("x", 0.0f) + 12.0f), pcy - (d.value("y", 0.0f) + 12.0f)) < 30.0f) {
+        // Authentic Amstrad CPC automatic door opening (&0F40..&0FBE & &1332):
+        // Pushing Left into a left door or Right into a right door opens it automatically (no Fire button needed).
+        if (door_cd <= 0.0f && (ix < -0.1f || ix > 0.1f)) {
+            for (auto& d : rm["doors"]) {
+                std::string side = d.value("side", std::string("left"));
+                bool pushing_in = (side == "left" && ix < -0.1f) || (side == "right" && ix > 0.1f);
+                if (!pushing_in) continue;
+                float dx = d.value("x", 0.0f), dy = d.value("y", 0.0f);
+                float probe_x = (side == "left") ? (px + 4.0f - 4.0f) : (px + 4.0f);
+                bool touching = rects_overlap(probe_x, py + 3.0f, 20.0f, 18.0f, dx, dy, 24.0f, 24.0f);
+                if (touching && std::fabs(pcy - (dy + 12.0f)) < 14.0f) {
                     int lock = d.value("lock_type", 0);
-                    if (lock == 1) set_msg("Locked door (Coat of Arms) - Press SPACE/FIRE", 0.4f);
-                    else if (lock == 2) set_msg("Locked door (Fleur de Lys) - Press SPACE/FIRE", 0.4f);
-                    else set_msg("Press SPACE/FIRE to open door", 0.4f);
-                    break;
+                    if (lock == 1 && carried_id != 0x3B) {
+                        audio.play("door_locked");
+                        set_msg("Locked! Requires Coat of Arms.");
+                        door_cd = 0.6f;
+                        break;
+                    } else if (lock == 2 && carried_id != 0x2B) {
+                        audio.play("door_locked");
+                        set_msg("Locked! Requires Fleur de Lys.");
+                        door_cd = 0.6f;
+                        break;
+                    }
+                    if (lock > 0) {
+                        d["lock_type"] = 0;
+                        audio.play("unlock");
+                        spawn_burst((dx + 12) * SCALE, (dy + 12) * SCALE, 255, 225, 95, 18);
+                        set_msg("Unlocked door!");
+                    }
+                    in_door = true;
+                    door_phase = 0;
+                    door_timer = 0.0f;
+                    door_target_room = d.value("target_room", 0);
+                    door_target_slot = d.value("target_door_slot", 0);
+                    door_slot = d.value("slot", 0);
+                    door_side = side;
+                    door_closed_sid = (door_side == "left") ? 0x31 : 0x35;
+                    facing = (door_side == "left") ? -1 : 1;
+                    door_sx = px; door_sy = py;
+                    door_ex = dx; door_ey = dy;
+                    audio.play("door_open");
+                    return;
                 }
             }
         }

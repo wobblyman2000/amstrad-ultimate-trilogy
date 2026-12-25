@@ -9,8 +9,8 @@ HOW TO LAUNCH:
 - On MiSTer, open OSD Menu -> Scripts -> SorceryUltra.
 
 CONTROLS (USB/Bluetooth/SNAC Controller or Keyboard):
-- Fly: D-Pad / Stick / Arrow Keys (Push UP to ascend/hover!)
-- Open Doors / Pick Up / Drop / Cast: Fire / Space
+- Fly / Open Doors (push into door): D-Pad / Stick / Arrow Keys (Push UP to ascend/hover!)
+- Pick Up / Drop / Cast / Counter-Weapon: Fire / Space
 - In-Game Play Guide (Items & Keys): Select / F2
 - Toggle Cinematic Orchestral vs Original CPC Title Music: Y / E on Title Screen
 - Mute: M | Quit to MiSTer Menu: ESC / Q
